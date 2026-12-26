@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Contacts &amp; Call Routing | DRISHTI SURAKSHA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+    <div class="ds-layout">
+        <aside id="dsSidebar" class="ds-sidebar"></aside>
+        <div class="ds-main">
+            <header id="dsTopbar" class="ds-topbar"></header>
+            <main class="ds-content">
+                <div id="contactsAlert" class="alert d-none" role="alert"></div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-lg-8">
+                        <div class="ds-card p-4 h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h2 class="h6 fw-bold mb-1">Emergency Contact Routing</h2>
+                                    <p class="small text-ds-secondary mb-0">
+                                        Configure destination phone numbers for Police, Ambulance, and Fire Service alerts.
+                                        Verified incidents route automatically to the matching category.
+                                    </p>
+                                </div>
+                                <span class="badge text-bg-success">HUMAN VERIFICATION REQUIRED</span>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-sm align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Category</th>
+                                            <th>Contact Name</th>
+                                            <th>Phone Number</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="contactsTableBody">
+                                        <tr><td colspan="5" class="text-center text-ds-secondary py-4">Loading contacts...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="ds-card p-4 h-100">
+                            <h2 class="h6 fw-bold mb-2">Telephony Provider Status</h2>
+                            <div id="providerStatusBox" class="small text-ds-secondary mb-3">Loading provider status...</div>
+                            <div class="border-top pt-3">
+                                <label for="editCategorySelect" class="form-label small fw-semibold">Update Contact Number</label>
+                                <select id="editCategorySelect" class="form-select form-select-sm mb-2">
+                                    <option value="POLICE">POLICE (Knife / Security Threat)</option>
+                                    <option value="AMBULANCE">AMBULANCE (Road Accident / Fall)</option>
+                                    <option value="FIRE_SERVICE">FIRE_SERVICE (Fire / Smoke)</option>
+                                </select>
+                                <input id="editContactName" class="form-control form-control-sm mb-2" placeholder="Contact Name">
+                                <input id="editPhoneNumber" class="form-control form-control-sm mb-2" placeholder="10-digit or E.164 phone number">
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" id="editContactActive" checked>
+                                    <label class="form-check-label small" for="editContactActive">Active for Call Routing</label>
+                                </div>
+                                <button id="btnSaveContact" class="btn btn-sm btn-ds-primary w-100">
+                                    <i class="bi bi-save me-1"></i>Save Emergency Contact
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-lg-6">
+                        <div class="ds-card p-4 h-100">
+                            <h2 class="h6 fw-bold mb-3">Recent Outgoing Call Logs</h2>
+                            <div class="table-responsive">
+                                <table class="table table-sm align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Incident</th>
+                                            <th>Category</th>
+                                            <th>Number</th>
+                                            <th>Status</th>
+                                            <th>Time</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="callLogsBody">
+                                        <tr><td colspan="5" class="text-center text-ds-secondary py-3">Loading call logs...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="ds-card p-4 h-100">
+                            <h2 class="h6 fw-bold mb-3">Contact Number Change History</h2>
+                            <div class="table-responsive">
+                                <table class="table table-sm align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Category</th>
+                                            <th>Old Number</th>
+                                            <th>New Number</th>
+                                            <th>Updated At</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="contactHistoryBody">
+                                        <tr><td colspan="4" class="text-center text-ds-secondary py-3">Select a category or save changes to view history.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script type="module" src="../assets/js/emergency-contacts.js"></script>
+</body>
+</html>

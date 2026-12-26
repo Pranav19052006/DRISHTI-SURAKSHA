@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incident Details | DRISHTI SURAKSHA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+    <div class="ds-layout">
+        <aside id="dsSidebar" class="ds-sidebar"></aside>
+        <div class="ds-main">
+            <header id="dsTopbar" class="ds-topbar"></header>
+            <main class="ds-content">
+                <div class="mb-3">
+                    <a href="incidents.html" class="small fw-semibold"><i class="bi bi-arrow-left me-1"></i>Back to Incidents</a>
+                </div>
+
+                <div id="detailAlert" class="alert d-none" role="alert"></div>
+
+                <div id="incidentDetailContainer" class="row g-3">
+                    <div class="col-lg-7">
+                        <div class="ds-card p-4 mb-3">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <h2 class="h5 fw-bold mb-1" id="detCode">Loading...</h2>
+                                    <span class="small text-ds-secondary" id="detDetectedAt"></span>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <span id="detSeverityBadge"></span>
+                                    <span id="detStatusBadge"></span>
+                                </div>
+                            </div>
+                            <p id="detDescription" class="mb-3"></p>
+                            <div class="row g-2 small">
+                                <div class="col-sm-6"><strong>Category:</strong> <span id="detType"></span></div>
+                                <div class="col-sm-6"><strong>Camera:</strong> <span id="detCamera"></span></div>
+                                <div class="col-sm-6"><strong>Coordinates:</strong> <span id="detCoords"></span></div>
+                                <div class="col-sm-6"><strong>Verified At:</strong> <span id="detVerifiedAt"></span></div>
+                            </div>
+                        </div>
+
+                        <div class="ds-card p-4 mb-3">
+                            <h3 class="h6 fw-bold mb-3">AI Detections Linked to Incident</h3>
+                            <div id="detAiList" class="small text-ds-secondary">Loading...</div>
+                        </div>
+
+                        <div class="ds-card p-4 mb-3">
+                            <h3 class="h6 fw-bold mb-3">Activity Timeline &amp; Audit History</h3>
+                            <div id="detTimelineList" class="small text-ds-secondary">Loading timeline...</div>
+                        </div>
+
+                        <div class="ds-card p-4">
+                            <h3 class="h6 fw-bold mb-3">Evidence Metadata</h3>
+                            <div id="detEvidenceList" class="small text-ds-secondary">Loading...</div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="ds-card p-4 mb-3">
+                            <h3 class="h6 fw-bold mb-2">Human Operator Verification</h3>
+                            <p class="small text-ds-secondary mb-3">
+                                An incident must be verified by an authorized operator before simulated dispatch is permitted.
+                            </p>
+                            <div class="mb-2">
+                                <label for="verifyFinalSeverity" class="form-label small fw-semibold">Final Severity (Optional Override)</label>
+                                <select id="verifyFinalSeverity" class="form-select form-select-sm">
+                                    <option value="">Keep Current Severity</option>
+                                    <option value="LOW">LOW</option>
+                                    <option value="MEDIUM">MEDIUM</option>
+                                    <option value="HIGH">HIGH</option>
+                                    <option value="CRITICAL">CRITICAL</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="verifyRemarks" class="form-label small fw-semibold">Verification Remarks</label>
+                                <textarea id="verifyRemarks" class="form-control form-control-sm" rows="3" placeholder="Enter operator observation notes..."></textarea>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button id="btnVerify" class="btn btn-ds-primary"><i class="bi bi-check-circle me-1"></i>Verify Incident</button>
+                                <button id="btnReview" class="btn btn-ds-warning"><i class="bi bi-search me-1"></i>Request Further Review</button>
+                                <button id="btnFalseAlarm" class="btn btn-ds-danger"><i class="bi bi-x-circle me-1"></i>Mark False Alarm</button>
+                                <button id="btnResolveIncident" class="btn btn-ds-outline"><i class="bi bi-flag me-1"></i>Mark Incident Resolved</button>
+                            </div>
+                        </div>
+
+                        <div class="ds-card p-4 mb-3">
+                            <h3 class="h6 fw-bold mb-2">Emergency Contact &amp; Outgoing Call</h3>
+                            <p class="small text-ds-secondary mb-2">
+                                Incidents route automatically by category. Calls are permitted only after human operator verification.
+                            </p>
+                            <div id="callRoutingInfo" class="small mb-3 text-ds-secondary">Loading routed contact...</div>
+                            <div class="d-flex gap-2 mb-3">
+                                <button id="btnInitiateCall" class="btn btn-sm btn-ds-danger flex-grow-1" disabled>
+                                    <i class="bi bi-telephone-outbound me-1"></i>Initiate Outgoing Call
+                                </button>
+                                <button id="btnRetryCall" class="btn btn-sm btn-ds-outline" disabled>
+                                    <i class="bi bi-arrow-repeat me-1"></i>Retry
+                                </button>
+                            </div>
+                            <div id="callLocationShareBox" class="small mb-3 d-none"></div>
+                            <div class="border-top pt-3 mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h4 class="small fw-bold mb-0">Nearby Emergency Services (Google Maps)</h4>
+                                    <button id="btnFindNearby" class="btn btn-sm btn-ds-outline" type="button">
+                                        <i class="bi bi-geo-alt me-1"></i>Find Nearby
+                                    </button>
+                                </div>
+                                <div id="nearbyServicesList" class="small text-ds-secondary">
+                                    Click "Find Nearby" to locate nearby Police, Hospital, or Fire Stations.
+                                </div>
+                            </div>
+                            <h4 class="small fw-bold mb-2">Call History</h4>
+                            <div id="incidentCallLogs" class="small text-ds-secondary">No outgoing calls recorded.</div>
+                        </div>
+
+                        <div class="ds-card p-4">
+                            <h3 class="h6 fw-bold mb-2">Update Severity</h3>
+                            <div class="mb-2">
+                                <select id="sevSelect" class="form-select form-select-sm">
+                                    <option value="LOW">LOW</option>
+                                    <option value="MEDIUM">MEDIUM</option>
+                                    <option value="HIGH">HIGH</option>
+                                    <option value="CRITICAL">CRITICAL</option>
+                                </select>
+                            </div>
+                            <div class="mb-2">
+                                <input id="sevReason" class="form-control form-control-sm" placeholder="Reason for severity change...">
+                            </div>
+                            <button id="btnUpdateSeverity" class="btn btn-sm btn-ds-outline w-100">Save Severity Change</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script type="module" src="../assets/js/incidents.js"></script>
+</body>
+</html>

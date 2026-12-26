@@ -1,0 +1,42 @@
+/* ============================================================================
+   DRISHTI SURAKSHA — Responsive Breakpoints (Tablet & Mobile)
+   ============================================================================ */
+
+@media (max-width: 991.98px) {
+    .ds-sidebar {
+        position: fixed;
+        left: -260px;
+        transition: left 0.2s ease;
+    }
+
+    .ds-sidebar.mobile-open {
+        left: 0;
+    }
+
+    .ds-sidebar.collapsed {
+        width: var(--ds-sidebar-width);
+    }
+
+    .ds-sidebar.collapsed .ds-nav-label,
+    .ds-sidebar.collapsed .ds-brand-text {
+        display: inline;
+    }
+
+    .ds-topbar {
+        padding: 0 1rem;
+    }
+
+    .ds-content {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .ds-kpi-value {
+        font-size: 1.45rem;
+    }
+
+    #emergencyMap {
+        height: 420px;
+    }
+}

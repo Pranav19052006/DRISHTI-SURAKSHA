@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulated Dispatch Coordination | DRISHTI SURAKSHA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+    <div class="ds-layout">
+        <aside id="dsSidebar" class="ds-sidebar"></aside>
+        <div class="ds-main">
+            <header id="dsTopbar" class="ds-topbar"></header>
+            <main class="ds-content">
+                <div class="alert alert-warning d-flex align-items-center justify-content-between py-2 mb-3">
+                    <div class="small fw-semibold">
+                        <span class="ds-badge ds-badge-simulated me-2">SIMULATED DISPATCH &mdash; DEMONSTRATION ONLY</span>
+                        Academic simulation only. No real police, fire brigade, or ambulance services are contacted.
+                    </div>
+                </div>
+
+                <div id="dispatchAlert" class="alert d-none" role="alert"></div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-lg-5">
+                        <div class="ds-card p-3 h-100">
+                            <h2 class="h6 fw-bold mb-3">Create Simulated Dispatch Request</h2>
+                            <form id="createDispatchForm">
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Verified Incident</label>
+                                    <select id="dispatchIncidentSelect" class="form-select form-select-sm" required></select>
+                                    <div id="suggestedTeamHint" class="form-text small"></div>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Available Response Team</label>
+                                    <select id="dispatchTeamSelect" class="form-select form-select-sm" required></select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Dispatch Notes</label>
+                                    <textarea id="dispatchNotes" class="form-control form-control-sm" rows="2" placeholder="Simulated coordination instructions..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-sm btn-ds-primary w-100">Request Simulated Dispatch</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="ds-card p-3 h-100">
+                            <h2 class="h6 fw-bold mb-3">Dispatch Queue &amp; Coordination</h2>
+                            <div class="table-responsive">
+                                <table class="table ds-table mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Incident</th>
+                                            <th>Team</th>
+                                            <th>Requested</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dispatchTableBody">
+                                        <tr><td colspan="6" class="text-center py-4 text-ds-secondary">Loading dispatches...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script type="module" src="../assets/js/dispatch.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+/* ============================================================================
+   DRISHTI SURAKSHA — Design System & Core Typography (Google Stitch Palette)
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --ds-dark-green: #172D25;
+    --ds-emerald: #23875A;
+    --ds-emerald-hover: #1C6D48;
+    --ds-secondary-green: #356B50;
+    --ds-white: #FFFFFF;
+    --ds-bg: #F7F8F5;
+    --ds-amber: #E5A13B;
+    --ds-critical: #C73C3C;
+    --ds-text-main: #202B26;
+    --ds-text-secondary: #718078;
+    --ds-border: #E5EAE6;
+    --ds-sidebar-width: 260px;
+    --ds-sidebar-collapsed-width: 72px;
+    --ds-topbar-height: 64px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--ds-bg);
+    color: var(--ds-text-main);
+    margin: 0;
+    line-height: 1.5;
+}
+
+a {
+    color: var(--ds-emerald);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--ds-emerald-hover);
+}
+
+.text-ds-secondary {
+    color: var(--ds-text-secondary) !important;
+}
+
+.bg-ds-dark {
+    background-color: var(--ds-dark-green) !important;
+}
+
+.btn-ds-primary {
+    background-color: var(--ds-emerald);
+    border-color: var(--ds-emerald);
+    color: var(--ds-white);
+    font-weight: 600;
+}
+
+.btn-ds-primary:hover,
+.btn-ds-primary:focus {
+    background-color: var(--ds-emerald-hover);
+    border-color: var(--ds-emerald-hover);
+    color: var(--ds-white);
+}
+
+.btn-ds-outline {
+    border: 1px solid var(--ds-border);
+    background-color: var(--ds-white);
+    color: var(--ds-text-main);
+    font-weight: 500;
+}
+
+.btn-ds-outline:hover {
+    background-color: var(--ds-bg);
+    border-color: var(--ds-secondary-green);
+}
+
+.btn-ds-danger {
+    background-color: var(--ds-critical);
+    border-color: var(--ds-critical);
+    color: var(--ds-white);
+    font-weight: 600;
+}
+
+.btn-ds-danger:hover,
+.btn-ds-danger:focus {
+    background-color: #a93232;
+    border-color: #a93232;
+    color: var(--ds-white);
+}
+
+.btn-ds-warning {
+    background-color: var(--ds-amber);
+    border-color: var(--ds-amber);
+    color: #1F1809;
+    font-weight: 600;
+}
+
+.btn-ds-warning:hover,
+.btn-ds-warning:focus {
+    background-color: #d18e2b;
+    border-color: #d18e2b;
+    color: #1F1809;
+}

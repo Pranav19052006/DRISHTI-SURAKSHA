@@ -1,0 +1,39 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: drishti_suraksha
+      MYSQL_ROOT_PASSWORD: ${DRISHTI_DB_PASSWORD:?Set DRISHTI_DB_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+  ai-service:
+    build: ./ai-service
+    environment:
+      AI_SERVICE_HOST: 0.0.0.0
+      AI_SERVICE_PORT: 8000
+      JAVA_BACKEND_URL: http://backend:8080/api/v1
+      AI_SERVICE_API_KEY: ${AI_SERVICE_API_KEY:-}
+    ports:
+      - "8000:8000"
+
+  backend:
+    build: ./backend
+    depends_on:
+      - mysql
+      - ai-service
+    environment:
+      DRISHTI_DB_URL: jdbc:mysql://mysql:3306/drishti_suraksha?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DRISHTI_DB_USERNAME: root
+      DRISHTI_DB_PASSWORD: ${DRISHTI_DB_PASSWORD:?Set DRISHTI_DB_PASSWORD}
+      DRISHTI_JWT_SECRET: ${DRISHTI_JWT_SECRET:?Set DRISHTI_JWT_SECRET}
+      AI_SERVICE_BASE_URL: http://ai-service:8000
+      AI_SERVICE_API_KEY: ${AI_SERVICE_API_KEY:-}
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql_data:

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Monitoring Centre | DRISHTI SURAKSHA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+    <div class="ds-layout">
+        <aside id="dsSidebar" class="ds-sidebar"></aside>
+        <div class="ds-main">
+            <header id="dsTopbar" class="ds-topbar"></header>
+            <main class="ds-content">
+                <div id="monitoringAlert" class="alert alert-danger d-none" role="alert"></div>
+
+                <!-- Android Mobile Camera AI Integration Panel -->
+                <div class="ds-card p-3 mb-3">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h2 class="h6 fw-bold mb-1"><i class="bi bi-phone me-1"></i>Android Mobile Camera Live AI Feed</h2>
+                            <p class="small text-ds-secondary mb-0">
+                                Connect an IP Webcam / HTTP MJPEG / RTSP stream over local Wi-Fi for real-time knife, fire/smoke, and accident analysis.
+                            </p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <span id="mobileCamBadge" class="badge text-bg-secondary">CAMERA DISCONNECTED</span>
+                            <span id="mobileAiBadge" class="badge text-bg-secondary">AI MONITORING IDLE</span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 align-items-start">
+                        <div class="col-lg-5">
+                            <div class="row g-2 mb-2">
+                                <div class="col-6">
+                                    <label for="mobileCameraName" class="form-label small fw-semibold">Camera Name</label>
+                                    <input id="mobileCameraName" type="text" class="form-control form-control-sm"
+                                           placeholder="e.g. Gate-1 Phone">
+                                </div>
+                                <div class="col-6">
+                                    <label for="mobileCameraLocation" class="form-label small fw-semibold">Location Label</label>
+                                    <input id="mobileCameraLocation" type="text" class="form-control form-control-sm"
+                                           placeholder="e.g. Main Gate">
+                                </div>
+                            </div>
+                            <label for="mobileStreamUrl" class="form-label small fw-semibold">Mobile Camera Stream URL</label>
+                            <input id="mobileStreamUrl" type="url" class="form-control form-control-sm mb-2"
+                                   placeholder="Enter IP Webcam stream URL from your phone">
+                            <div class="row g-2 mb-2">
+                                <div class="col-6">
+                                    <label for="mobileCameraId" class="form-label small fw-semibold">Target Camera ID</label>
+                                    <input id="mobileCameraId" type="number" class="form-control form-control-sm" value="1" min="1">
+                                </div>
+                                <div class="col-6 d-flex align-items-end">
+                                    <button id="btnRefreshMobileStatus" class="btn btn-sm btn-ds-outline w-100">
+                                        <i class="bi bi-arrow-clockwise me-1"></i>Refresh Status
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2 mb-2">
+                                <button id="btnUseWebcam" class="btn btn-sm btn-success">
+                                    <i class="bi bi-camera-video me-1"></i>Turn On Camera (Webcam)
+                                </button>
+                                <button id="btnTurnOffWebcam" class="btn btn-sm btn-danger">
+                                    <i class="bi bi-camera-video-off me-1"></i>Turn Off Camera
+                                </button>
+                                <button id="btnConnectMobile" class="btn btn-sm btn-ds-outline">
+                                    <i class="bi bi-plug me-1"></i>Connect URL
+                                </button>
+                                <button id="btnAddCamera" class="btn btn-sm btn-ds-primary">
+                                    <i class="bi bi-plus-circle me-1"></i>Add Camera
+                                </button>
+                                <button id="btnReconnectMobile" class="btn btn-sm btn-ds-outline">
+                                    <i class="bi bi-arrow-repeat me-1"></i>Reconnect
+                                </button>
+                                <button id="btnStartAiMonitoring" class="btn btn-sm btn-ds-warning">
+                                    <i class="bi bi-play-circle me-1"></i>Start AI Monitoring
+                                </button>
+                                <button id="btnStopAiMonitoring" class="btn btn-sm btn-danger">
+                                    <i class="bi bi-stop-circle me-1"></i>Stop AI Monitoring
+                                </button>
+                                <button id="btnEnableBrowserNotifs" class="btn btn-sm btn-ds-outline">
+                                    <i class="bi bi-bell me-1"></i>Enable Browser Alerts
+                                </button>
+                                <button id="btnToggleSiren" class="btn btn-sm btn-ds-outline" type="button">
+                                    <i class="bi bi-volume-up me-1"></i>Siren: ON
+                                </button>
+                            </div>
+                            <div id="mobileCamInfo" class="small text-ds-secondary">
+                                Start IP Webcam on your Android phone (same Wi-Fi) and paste the displayed stream URL above.
+                            </div>
+                        </div>
+
+                        <div class="col-lg-7">
+                            <div class="ds-camera-preview position-relative" style="min-height: 240px;">
+                                <img id="mobileMjpegImg" alt="Mobile Camera Live Stream" class="w-100 h-100 d-none" style="object-fit: contain; max-height: 300px;">
+                                <div id="mobileStreamPlaceholder" class="text-center p-4">
+                                    <i class="bi bi-phone fs-2 mb-2 d-block"></i>
+                                    <div class="small fw-medium">No mobile camera connected.</div>
+                                    <div class="small text-ds-secondary">Connect your Android IP Webcam stream to view live AI bounding boxes.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div class="btn-group" role="group" aria-label="Camera status filter">
+                        <button type="button" class="btn btn-sm btn-ds-primary filter-btn" data-status="ALL">All Cameras</button>
+                        <button type="button" class="btn btn-sm btn-ds-outline filter-btn" data-status="ONLINE">Online</button>
+                        <button type="button" class="btn btn-sm btn-ds-outline filter-btn" data-status="OFFLINE">Offline</button>
+                        <button type="button" class="btn btn-sm btn-ds-outline filter-btn" data-status="MAINTENANCE">Maintenance</button>
+                    </div>
+                    <span class="small text-ds-secondary">
+                        Note: Raw AI detections are observations only and require operator verification.
+                    </span>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-xl-8">
+                        <div id="cameraGrid" class="row g-3">
+                            <div class="col-12 text-center py-5 text-ds-secondary">Loading cameras...</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4">
+                        <div class="ds-card p-3">
+                            <h2 class="h6 fw-bold mb-1">Recent AI Detection Activity</h2>
+                            <p class="small text-ds-secondary mb-3">
+                                Vehicle or object detections are model observations, not confirmed emergencies.
+                            </p>
+                            <div id="aiActivityFeed" class="d-flex flex-column gap-2">
+                                <div class="text-ds-secondary small py-3 text-center">Loading detections...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script type="module" src="../assets/js/monitoring.js"></script>
+</body>
+</html>

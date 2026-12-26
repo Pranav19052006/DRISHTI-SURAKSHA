@@ -1,0 +1,134 @@
+/* ============================================================================
+   DRISHTI SURAKSHA - Public Safety Command Palette & Layout Styles
+   ============================================================================ */
+
+:root {
+    --ds-forest: #172D25;
+    --ds-emerald: #23875A;
+    --ds-emerald-hover: #1C6D48;
+    --ds-white: #FFFFFF;
+    --ds-offwhite: #F7F8F5;
+    --ds-amber: #E5A13B;
+    --ds-critical: #C73C3C;
+    --ds-border: #DDE2DC;
+    --ds-text: #1E2A25;
+}
+
+body {
+    background-color: var(--ds-offwhite);
+    color: var(--ds-text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar */
+.drishti-navbar {
+    background-color: var(--ds-forest);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.brand-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--ds-emerald);
+}
+
+/* Hero Section */
+.drishti-hero {
+    background-color: var(--ds-forest);
+    color: var(--ds-white);
+    border-bottom: 4px solid var(--ds-emerald);
+}
+
+.drishti-badge-status {
+    background-color: rgba(35, 135, 90, 0.2);
+    color: #A6E3C5;
+    border: 1px solid rgba(35, 135, 90, 0.5);
+    font-weight: 500;
+}
+
+.drishti-tagline {
+    color: #A6E3C5;
+    letter-spacing: 0.02em;
+}
+
+.drishti-hero-desc {
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 650px;
+    line-height: 1.6;
+}
+
+/* Buttons */
+.drishti-btn-emerald {
+    background-color: var(--ds-emerald);
+    border-color: var(--ds-emerald);
+    color: var(--ds-white);
+    font-weight: 600;
+}
+
+.drishti-btn-emerald:hover,
+.drishti-btn-emerald:focus {
+    background-color: var(--ds-emerald-hover);
+    border-color: var(--ds-emerald-hover);
+    color: var(--ds-white);
+}
+
+/* Cards & Status Pills */
+.drishti-status-card {
+    background-color: var(--ds-white);
+    color: var(--ds-text);
+    border-radius: 0.5rem;
+}
+
+.drishti-card {
+    background-color: var(--ds-white);
+    border: 1px solid var(--ds-border);
+    border-radius: 0.5rem;
+}
+
+.drishti-heading {
+    color: var(--ds-forest);
+}
+
+.drishti-muted-label {
+    color: #5A6B63;
+    letter-spacing: 0.05em;
+}
+
+.drishti-pill-emerald {
+    background-color: #E6F4EC;
+    color: var(--ds-emerald);
+    font-weight: 600;
+}
+
+.drishti-pill-amber {
+    background-color: #FDF3E3;
+    color: #A86B11;
+    font-weight: 600;
+}
+
+.drishti-pill-critical {
+    background-color: #FBEAEA;
+    color: var(--ds-critical);
+    font-weight: 600;
+}
+
+.drishti-pill-neutral {
+    background-color: #EAECE9;
+    color: #4A5550;
+    font-weight: 600;
+}
+
+/* Footer */
+.drishti-footer {
+    background-color: var(--ds-forest);
+    color: var(--ds-white);
+}
+
+.drishti-footer-muted {
+    color: rgba(255, 255, 255, 0.72);
+}
